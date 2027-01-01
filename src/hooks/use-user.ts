@@ -12,10 +12,7 @@ export interface UpdateProfileInput {
   emergencyContact?: string | null | undefined;
 }
 
-/**
- * PATCH /auth/me — Updates name, phone, and/or avatar URL.
- * On success, syncs the returned user into the auth store.
- */
+// Sync the saved profile into auth so account details update across the workspace.
 export function useUpdateProfile() {
   const updateUser = useAuthStore((s) => s.updateUser);
 
@@ -26,23 +23,6 @@ export function useUpdateProfile() {
     },
     onSuccess: (updated) => {
       updateUser(updated);
-    },
-  });
-}
-
-export interface ChangePasswordInput {
-  currentPassword: string;
-  newPassword: string;
-}
-
-/**
- * PATCH /auth/password — Validates current password, updates to new one.
- */
-export function useChangePassword() {
-  return useMutation({
-    mutationFn: async (input: ChangePasswordInput) => {
-      const { data } = await api.patch<ApiResponse<unknown>>("/auth/password", input);
-      return data;
     },
   });
 }
